@@ -41,6 +41,28 @@ zero-egress RAG system for DGA compliance.
 | Arabic queries miss documents that clearly exist in the corpus | [arabic-rag-retrieval](skills/arabic-rag-retrieval/SKILL.md) |
 | Both — retrieval feeds the advisor | Retrieval first, then evaluate the advisor end to end |
 
+## Quick test prompts
+
+Two copy-paste cases to verify a skill is actually loaded and working,
+before you wire it into a real corpus:
+
+**arabic-rag-retrieval** — ask a question whose answer exists in your
+corpus, but write it with hamza/teh-marbuta variants and diacritics the
+source documents do not use (for example, «إجازة» vs «اجازه»). A working
+setup still retrieves the right passage, cites it, and — when you then ask
+about a topic the corpus does not cover — refuses with an
+insufficient-evidence answer instead of inventing one.
+
+**arabic-regulatory-llm-eval** — give the advisor a Labor Law, PDPL, or
+ZATCA question and check the evaluation output, not just the answer:
+every cited article number must exist in the source text, unsupported
+claims must be flagged, and a deliberately unanswerable question must end
+in escalation rather than a confident fabrication.
+
+If either case fails, the skill is not loaded, normalization is missing,
+or the release gate is not wired into CI — fix that before trusting
+production answers.
+
 ## About
 
 I'm Sultan Al-Dawsari, an AI Forward Deployed Engineer in Riyadh building
